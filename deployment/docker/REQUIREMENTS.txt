@@ -5,7 +5,7 @@ beautifulsoup4~=4.12
 crispy-bulma~=0.12
 stripe~=12.5
 Django~=5.2
-git+https://github.com/Xpirix/dj-stripe.git@django4_update
+git+https://github.com/Xpirix/dj-stripe.git@efd991803e2be01ff75b1cb10cd40faeca45e57c
 django-allauth~=0.63
 django-braces~=1.17
 # disqus
@@ -17,10 +17,10 @@ django-crispy-forms~=2.1
 django-embed-video~=1.4
 django-grappelli~=4.0
 # Update for Django 4, the original package is broken
-git+https://github.com/Xpirix/django-hashedfilenamestorage.git
+git+https://github.com/Xpirix/django-hashedfilenamestorage.git@41da62a2e099a83332be47d1d49f4dfab57379b4
 django-pipeline~=3.1
 django-preferences~=1.0
-git+https://github.com/dimasciput/django-pure-pagination.git
+git+https://github.com/dimasciput/django-pure-pagination.git@34e9b94e8770b520e65becbec4d1f09214f5b068
 django-reversion~=5.0
 #translation management tool
 django-rosetta~=0.10
@@ -31,7 +31,7 @@ djangorestframework~=3.15
 markdown~=3.6
 Pillow~=10.3
 # Update for Django 4, the original package is broken
-git+https://github.com/Xpirix/pinax-notifications.git
+git+https://github.com/Xpirix/pinax-notifications.git@99677401f4c2efd6869b6173a592bb92e604f79f
 pinax-templates~=3.0
 # pypandoc is an interface for pandoc converter
 pypandoc~=1.13
