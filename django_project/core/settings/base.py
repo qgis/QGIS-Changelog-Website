@@ -148,6 +148,10 @@ INSTALLED_APPS = [
     'webpack_loader',
 ]
 
+# GeoDjango loads libgdal and libgeos with ctypes, which cannot search the Nix store.
+GDAL_LIBRARY_PATH = os.environ.get("GDAL_LIBRARY_PATH")
+GEOS_LIBRARY_PATH = os.environ.get("GEOS_LIBRARY_PATH")
+
 # A sample logging configuration. The only tangible logging
 # performed by this configuration is to send an email to
 # the site admins on every HTTP 500 error when DEBUG=False.
