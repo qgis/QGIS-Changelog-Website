@@ -26,7 +26,7 @@ django-reversion~=5.0
 django-rosetta~=0.10
 django-simple-history~=3.5
 # rich text editor
-django-tinymce~=4.0
+django-tinymce~=5.0
 djangorestframework~=3.15
 markdown~=3.6
 Pillow~=10.3
