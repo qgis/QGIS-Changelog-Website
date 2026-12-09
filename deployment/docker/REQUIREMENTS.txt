@@ -21,7 +21,7 @@ git+https://github.com/Xpirix/django-hashedfilenamestorage.git@41da62a2e099a8333
 django-pipeline~=4.1
 django-preferences~=1.0
 git+https://github.com/dimasciput/django-pure-pagination.git@34e9b94e8770b520e65becbec4d1f09214f5b068
-django-reversion~=5.0
+django-reversion~=6.1
 #translation management tool
 django-rosetta~=0.10
 django-simple-history~=3.5
