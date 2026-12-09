@@ -12,9 +12,6 @@ RUN apt-get update -y && \
     apt-get -y install python3-gdal python3-geoip sudo curl rpl wget && \
     apt-get -y --force-yes install yui-compressor gettext && \
     apt-get -y --purge autoremove make libc-dev musl-dev g++ && \
-    apt-get install -y nodejs npm && \
-    npm install -g yuglify && \
-    apt-get remove -y npm && \
     apt-get autoremove -y && \
     rm -rf /var/lib/apt/lists/* /root/.npm /root/.cache && \
     rm -rf ~/.cache/pip
