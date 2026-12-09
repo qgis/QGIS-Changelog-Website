@@ -20,12 +20,6 @@ const plugins = [
   }),
 ];
 
-// Development-only plugins
-if (mode === 'development') {
-  const LiveReloadPlugin = require('webpack-livereload-plugin');
-  plugins.push(new LiveReloadPlugin({ appendScriptTag: true }));
-}
-
 // List of libraries to expose globally
 const exposeLibraries = [
   { name: 'jquery', exposes: ['$', 'jQuery'] },
