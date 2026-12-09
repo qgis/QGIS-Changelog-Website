@@ -15,7 +15,7 @@ django-countries~=7.6
 django-crispy-forms~=2.1
 # youtube embed
 django-embed-video~=1.4
-django-grappelli~=4.0
+django-grappelli~=5.0
 # Update for Django 4, the original package is broken
 git+https://github.com/Xpirix/django-hashedfilenamestorage.git@41da62a2e099a83332be47d1d49f4dfab57379b4
 django-pipeline~=4.1
