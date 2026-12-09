@@ -315,10 +315,10 @@ mailerrorlogs:
 mediasync:
 	@echo
 	@echo "------------------------------------------------------------------"
-	@echo "Syncing media files and secret.py from live server"
+	@echo "Syncing media files and settings_local.py from live server"
 	@echo "------------------------------------------------------------------"
 	@rsync -av --progress changelog.kartoza.com:/home/projecta/deployment/media/ media
-	@rsync -av --progress changelog.kartoza.com:/home/projecta/django_project/core/settings/secret.py ../django_project/core/settings/
+	@rsync -av --progress changelog.kartoza.com:/home/projecta/django_project/core/settings/settings_local.py ../django_project/core/settings/
 
 dbsync:
 	@echo
