@@ -13,7 +13,6 @@ INSTALLED_APPS += [
     'raven.contrib.django.raven_compat',  # enable Raven plugin
     'crispy_forms',
     'crispy_bulma',
-    'widget_tweaks',  # lets us add some bootstrap css to form elements
     'sorl.thumbnail',  # for image thumbnails
     'reversion',
     'rosetta',
