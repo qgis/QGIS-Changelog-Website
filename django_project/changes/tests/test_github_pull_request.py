@@ -4,7 +4,10 @@ import unittest
 import logging
 import re
 
+from io import BytesIO
 from unittest import mock
+
+from PIL import Image
 
 from django.test import TestCase, override_settings
 from django.test.client import Client
@@ -41,6 +44,16 @@ def mocked_request_get_github(*args, **kwargs):
         }, 200)
 
     return MockResponse(None, 404)
+
+
+def mocked_request_get_image(*args: object, **kwargs: object) -> mock.Mock:
+    """Answer every image download with a 1x1 PNG."""
+    buffer = BytesIO()
+    Image.new('RGB', (1, 1)).save(buffer, format='PNG')
+    png = buffer.getvalue()
+    response = mock.Mock(status_code=200, ok=True, content=png)
+    response.iter_content.return_value = [png]
+    return response
 
 
 TEMPLATE_COMMENT = (
@@ -498,7 +511,8 @@ class TestGithubDownloadImage(TestCase):
         self.entry.delete()
 
     @override_settings(VALID_DOMAIN=['testserver', ])
-    def test_download_all_referenced_images(self):
+    @mock.patch('requests.get', side_effect=mocked_request_get_image)
+    def test_download_all_referenced_images(self, mocked_get):
         self.entry.description = (
             '![image](https://user-images.githubusercontent.com/40058076/'
             '106831433-dea95b80-66ca-11eb-8026-6823084d726e.png)'
