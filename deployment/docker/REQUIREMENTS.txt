@@ -43,7 +43,9 @@ requests~=2.32
 Unidecode~=0.4
 xhtml2pdf~=0.2
 sentry-sdk~=2.2
-setuptools~=75.1
+# The dj-stripe and pinax-notifications forks import pkg_resources,
+# which setuptools 82 removed.
+setuptools~=80.10
 
 # New dependencies
 # Webpack
