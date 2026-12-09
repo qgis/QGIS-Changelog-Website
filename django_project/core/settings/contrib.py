@@ -10,7 +10,6 @@ INSTALLED_APPS = [
 ] + INSTALLED_APPS
 
 INSTALLED_APPS += [
-    'modeltranslation',
     'raven.contrib.django.raven_compat',  # enable Raven plugin
     'crispy_forms',
     'crispy_bulma',
