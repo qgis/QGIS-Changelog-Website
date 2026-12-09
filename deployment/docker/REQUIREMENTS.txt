@@ -18,7 +18,7 @@ django-embed-video~=1.4
 django-grappelli~=4.0
 # Update for Django 4, the original package is broken
 git+https://github.com/Xpirix/django-hashedfilenamestorage.git@41da62a2e099a83332be47d1d49f4dfab57379b4
-django-pipeline~=3.1
+django-pipeline~=4.1
 django-preferences~=1.0
 git+https://github.com/dimasciput/django-pure-pagination.git@34e9b94e8770b520e65becbec4d1f09214f5b068
 django-reversion~=5.0
