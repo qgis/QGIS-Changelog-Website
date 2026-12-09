@@ -2,6 +2,7 @@
 """Configuration for production server."""
 # noinspection PyUnresolvedReferences
 from .prod import *  # noqa
+from .utils import apply_local_settings_override
 import ast
 import os
 
@@ -69,3 +70,4 @@ EMAIL_USE_TLS = ast.literal_eval(os.environ.get(
 EMAIL_USE_SSL = ast.literal_eval(os.environ.get(
     'EMAIL_USE_SSL', 'False'))
 
+apply_local_settings_override(globals())
