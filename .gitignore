@@ -20,6 +20,7 @@ private.py
 
 # project specifc
 django_project/core/settings/secret.py
+django_project/core/settings/settings_local.py
 xmlrunner
 
 # Byte-compiled / optimized / DLL files
@@ -106,6 +107,7 @@ deployment/media
 deployment/docker/71-apt-cacher-ng
 django_project/static
 django_project/core/settings/secret.py
+django_project/core/settings/settings_local.py
 
 # local media
 django_project/media
