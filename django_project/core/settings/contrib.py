@@ -10,11 +10,9 @@ INSTALLED_APPS = [
 ] + INSTALLED_APPS
 
 INSTALLED_APPS += [
-    'modeltranslation',
     'raven.contrib.django.raven_compat',  # enable Raven plugin
     'crispy_forms',
     'crispy_bulma',
-    'widget_tweaks',  # lets us add some bootstrap css to form elements
     'sorl.thumbnail',  # for image thumbnails
     'reversion',
     'rosetta',
@@ -76,14 +74,20 @@ MIDDLEWARE += [
     'django.middleware.locale.LocaleMiddleware',
 ]
 
-DEFAULT_FILE_STORAGE = (
-    'django_hashedfilenamestorage.storage.HashedFilenameFileSystemStorage')
+STORAGES = {
+    'default': {
+        'BACKEND': (
+            'django_hashedfilenamestorage.storage.'
+            'HashedFilenameFileSystemStorage'),
+    },
+    # enable cached storage - requires uglify.js (node.js)
+    'staticfiles': {
+        'BACKEND': 'pipeline.storage.PipelineManifestStorage',
+    },
+}
 
 # use underscore template function
 PIPELINE_TEMPLATE_FUNC = '_.template'
-
-# enable cached storage - requires uglify.js (node.js)
-STATICFILES_STORAGE = 'pipeline.storage.PipelineManifestStorage'
 
 # Contributed / third party js libs for pipeline compression
 # For hand rolled js for this app, use project.py
@@ -130,10 +134,9 @@ SOCIALACCOUNT_PROVIDERS = {
 }
 
 ACCOUNT_UNIQUE_EMAIL = True
-ACCOUNT_USERNAME_REQUIRED = True
-ACCOUNT_EMAIL_REQUIRED = True
+ACCOUNT_SIGNUP_FIELDS = ['email*', 'username*', 'password1*', 'password2*']
 ACCOUNT_SIGNUP_FORM_CLASS = 'base.forms.SignupForm'
-ACCOUNT_AUTHENTICATION_METHOD = 'username_email'
+ACCOUNT_LOGIN_METHODS = {'username', 'email'}
 
 # Stripe keys
 STRIPE_LIVE_PUBLIC_KEY = os.environ.get("STRIPE_LIVE_PUBLIC_KEY", "")

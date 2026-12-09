@@ -1,6 +1,5 @@
 # coding=utf-8
 import os
-import pytz
 import logging
 from django.urls import reverse
 from django.utils.text import slugify
@@ -18,7 +17,6 @@ from unidecode import unidecode
 __author__ = 'rischan'
 
 logger = logging.getLogger(__name__)
-utc = pytz.UTC
 
 
 def active_sustaining_membership(user, project):

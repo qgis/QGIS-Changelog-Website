@@ -57,3 +57,17 @@ jobs:
             python manage.py collectstatic --noinput --verbosity 0 &&
             python manage.py test
           '
+
+      # Report only for now. It audits what the image resolved, transitive packages included.
+      - name: Audit Python dependencies (pip-audit)
+        if: always()
+        working-directory: deployment
+        run: |
+          {
+            echo '## pip-audit'
+            echo
+            echo '```'
+            docker compose exec -T devweb bash -c \
+              'pip install -q pip-audit && pip-audit --progress-spinner off' 2>&1 || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
