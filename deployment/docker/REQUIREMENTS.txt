@@ -1,8 +1,10 @@
 # custom slugify
 awesome-slugify~=1.6
-beautifulsoup4~=4.12
+beautifulsoup4~=4.14
 
 crispy-bulma~=0.12
+# Held at 12. The dj-stripe fork is built on 2.1.1, so a new stripe major
+# needs its own payment test run.
 stripe~=12.5
 Django~=5.2
 git+https://github.com/Xpirix/dj-stripe.git@8086235838cec63567e4bcc5061190d067bf47a6
@@ -10,11 +12,11 @@ django-allauth[socialaccount]~=65.16
 django-braces~=1.17
 # disqus
 # django-disqus~=0.5
-django-colorfield~=0.11
-django-countries~=7.6
-django-crispy-forms~=2.1
+django-colorfield~=0.14
+django-countries~=8.2
+django-crispy-forms~=2.6
 # youtube embed
-django-embed-video~=1.4
+django-embed-video~=1.5
 django-grappelli~=5.0
 # Update for Django 4, the original package is broken
 git+https://github.com/Xpirix/django-hashedfilenamestorage.git@41da62a2e099a83332be47d1d49f4dfab57379b4
@@ -24,31 +26,32 @@ git+https://github.com/dimasciput/django-pure-pagination.git@34e9b94e8770b520e65
 django-reversion~=6.1
 #translation management tool
 django-rosetta~=0.10
-django-simple-history~=3.5
+django-simple-history~=3.11
 # rich text editor
 django-tinymce~=5.0
-djangorestframework~=3.15
-markdown~=3.6
+djangorestframework~=3.16
+markdown~=3.10
 Pillow~=13.0
 # Update for Django 4, the original package is broken
 git+https://github.com/Xpirix/pinax-notifications.git@99677401f4c2efd6869b6173a592bb92e604f79f
 pinax-templates~=3.0
 # pypandoc is an interface for pandoc converter
-pypandoc~=1.13
+pypandoc~=1.16
 psycopg2-binary~=2.9
 raven~=6.10
-reportlab~=4.0
-requests~=2.32
+reportlab~=4.4
+requests~=2.33
 # support special characters
+# Held below 0.05, because awesome-slugify 1.6.5 requires it.
 Unidecode~=0.4
-xhtml2pdf~=0.2
-sentry-sdk~=2.2
+xhtml2pdf~=0.2.17
+sentry-sdk~=2.60
 # The dj-stripe and pinax-notifications forks import pkg_resources,
 # which setuptools 82 removed.
 setuptools~=80.10
 
 # New dependencies
 # Webpack
-django-webpack-loader~=3.1
+django-webpack-loader~=3.2
 sorl-thumbnail~=13.0
 
