@@ -2,9 +2,7 @@
 awesome-slugify~=1.6
 beautifulsoup4~=4.12
 
-# The current last release version of crispy-bulma is broken, so we use the last commit
-# crispy-bulma~=0.11
-git+https://github.com/ckrybus/crispy-bulma.git@2e9abb0
+crispy-bulma~=0.12
 stripe~=12.5
 Django~=5.2
 git+https://github.com/Xpirix/dj-stripe.git@django4_update
