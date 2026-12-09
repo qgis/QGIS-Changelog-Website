@@ -43,9 +43,9 @@ class UserF(factory.django.DjangoModelFactory):
     is_active = True
     is_superuser = False
     if DJANGO_VERSION[:2] >= (1, 4) and settings.USE_TZ:
-        last_login = timezone.datetime(2000, 1, 1).replace(tzinfo=timezone.utc)
+        last_login = timezone.datetime(2000, 1, 1).replace(tzinfo=datetime.timezone.utc)
         date_joined = timezone.datetime(1999, 1, 1).replace(
-            tzinfo=timezone.utc)
+            tzinfo=datetime.timezone.utc)
     else:
         last_login = datetime.datetime(2000, 1, 1)
         date_joined = datetime.datetime(1999, 1, 1)

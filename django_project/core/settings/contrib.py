@@ -76,14 +76,20 @@ MIDDLEWARE += [
     'django.middleware.locale.LocaleMiddleware',
 ]
 
-DEFAULT_FILE_STORAGE = (
-    'django_hashedfilenamestorage.storage.HashedFilenameFileSystemStorage')
+STORAGES = {
+    'default': {
+        'BACKEND': (
+            'django_hashedfilenamestorage.storage.'
+            'HashedFilenameFileSystemStorage'),
+    },
+    # enable cached storage - requires uglify.js (node.js)
+    'staticfiles': {
+        'BACKEND': 'pipeline.storage.PipelineManifestStorage',
+    },
+}
 
 # use underscore template function
 PIPELINE_TEMPLATE_FUNC = '_.template'
-
-# enable cached storage - requires uglify.js (node.js)
-STATICFILES_STORAGE = 'pipeline.storage.PipelineManifestStorage'
 
 # Contributed / third party js libs for pipeline compression
 # For hand rolled js for this app, use project.py

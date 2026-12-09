@@ -4,7 +4,10 @@ __author__ = 'rischan'
 # -*- coding: utf-8 -*-
 from .test import *  # noqa
 
-STATICFILES_STORAGE = 'pipeline.storage.PipelineStorage'
+STORAGES = {
+    **STORAGES,
+    'staticfiles': {'BACKEND': 'pipeline.storage.PipelineStorage'},
+}
 
 DATABASES = {
     'default': {
