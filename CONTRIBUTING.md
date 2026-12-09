@@ -10,7 +10,7 @@ To get started with development, you can run the application in debug mode using
 
 ## 🏃 Prerequisites
 
-This project requires [Docker](https://www.docker.com/) and [Docker Compose](https://docs.docker.com/compose/) for both development and production environments. Please make sure both are installed on your system before proceeding.
+This project requires [Docker](https://www.docker.com/) and [Docker Compose](https://docs.docker.com/compose/) for both development and production environments. Please make sure both are installed on your system before proceeding. If you use Nix, you can develop without Docker instead. See the [Nix section](#️-nix) below.
 
 ![Docker logo](https://www.docker.com/wp-content/uploads/2022/03/Moby-logo.png)
 
@@ -60,13 +60,94 @@ Now, the configured checks (such as linting and formatting) will run automatical
 
 ### ❄️ Nix
 
-If you use Nix or NixOS, you can set up the development environment with:
+This section is for contributors who use Nix. It shows you how to run the whole site, database included, without Docker. You need Nix with flakes enabled.
 
-```sh
-nix-shell
-./vscode.sh
+1. Enter the development shell from the repository root:
+   ```sh
+   nix develop
+   ```
+   If you use direnv, run `direnv allow` once instead. The shell then loads each time you enter the folder.
+2. Start PostgreSQL, the webpack watcher and the development server:
+   ```sh
+   dev
+   ```
+   From outside the shell, `nix run .#dev` does the same thing.
+3. The first time, open a second terminal in the shell and load the starter data:
+   ```sh
+   db-reset
+   ```
+4. Open [http://localhost:8000](http://localhost:8000). The starter data includes the `qgisadmin` / `qgisadmin` account.
+
+The shell gives you these commands. Run `dev-help` to see them again.
+
+| Command | What it does |
+|---|---|
+| `dev` | Starts the database, webpack and the site on port 8000 |
+| `manage <command>` | Runs a Django management command |
+| `tests [labels]` | Runs the Django test suite |
+| `db-reset` | Drops and recreates the database, migrates and loads `changes/fixtures/initial_data.json` |
+| `db-restore [dump]` | Restores the database from a `pg_dump` archive |
+| `runserver` | Runs only the development server |
+| `webpack-watch` | Runs only the webpack watcher |
+
+#### Where your local data lives
+
+Everything the stack writes goes into `.state/` at the repository root. That covers the PostgreSQL cluster, its socket, uploads and collected static files. The folder is git-ignored. To start from scratch, stop `dev` and delete `.state/`.
+
+The shell loads `core.settings.dev_nix`. It switches on `DEBUG`, prints emails to the console and keeps Stripe in test mode. Your `settings_local.py` still has the last word, as it does under Docker.
+
+To work with a copy of live data, add these lines to `django_project/core/settings/settings_local.py`:
+
+```python
+MEDIA_ROOT = '/home/you/qgis-changelog/media'
+QGISCHANGELOG_BACKUP_DIR = '/home/you/qgis-changelog/backups'
 ```
-*Note: The Nix shell will soon install all dependencies automatically.*
+
+Then run `db-restore`. It reads `latest.dmp` from `QGISCHANGELOG_BACKUP_DIR`. Without that setting, it looks in `deployment/backups`, where `make dbbackup` writes.
+
+#### Docker or Nix?
+
+Each development make target has a Nix equivalent.
+
+| Docker, from `deployment/` | Nix shell |
+|---|---|
+| `make build-devweb` and `make devweb` | `nix develop` |
+| `make devweb-runserver` | `dev` |
+| `make shell c=devweb`, then `python manage.py <command>` | `manage <command>` |
+| `make migrate` | `manage migrate` |
+| `make coverage` | `tests` |
+| `make dbrestore` | `db-restore` |
+| `make dbshell` | `psql` |
+
+The production targets, such as `make web`, `make dbbackup` and `make mediasync`, have no Nix equivalent here. The QGIS infrastructure deploys the Nix package instead.
+
+#### Checks
+
+`nix flake check` runs everything CI runs on the flake:
+
+- It builds the package and runs `manage check` against it.
+- It runs `makemigrations --check`, `migrate`, `collectstatic` and the test suite against PostGIS in the build sandbox.
+- On Linux, it boots the site in a NixOS virtual machine and loads the login page.
+
+`nix fmt` formats the Nix files and the shell scripts. Python stays with flake8 in CI and black and isort in pre-commit.
+
+#### Deployment
+
+`nix build` produces the package. It installs two programs.
+
+| Program | What it runs |
+|---|---|
+| `qgis-changelog-manage` | `manage.py`, with `core.settings.prod_docker` as the default settings module |
+| `qgis-changelog-uwsgi` | uWSGI with the application's Python environment |
+
+The package also publishes `manageProgram`, `uwsgiProgram`, `wsgiModule`, `settingsModule`, `uwsgiIni` and `staticAssets` as attributes, so a host configuration reads them rather than repeating them. The Nix store is read-only, so point `DJANGO_LOCAL_SETTINGS` at an absolute path the service can write.
+
+#### Known gaps
+
+- Two packages come from nixpkgs at a different version than Docker installs. Pillow is 12.2, where `REQUIREMENTS.txt` asks for 13.0. Unidecode is 1.4, where Docker holds it at 0.4, because nixpkgs patches awesome-slugify to accept it.
+- The Nix environment leaves out pinax-templates, because no installed app loads it.
+- The dj-stripe fork's models are ahead of its own migrations, so `makemigrations` always wants to add one to djstripe. The flake check only looks at `base` and `changes` until the fork ships that migration.
+- The flake check runs the tests with `core.settings.prod_docker`. The old Docker job used `core.settings.test_docker`.
 
 ![-----------------------------------------------------](./img/green-gradient.png)
 

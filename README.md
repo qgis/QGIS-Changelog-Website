@@ -103,7 +103,8 @@ QGIS-Changelog-Website/
 ├── 📖 README.md                    # Project overview and documentation (this file)
 ├── 📦 REQUIREMENTS-dev.txt         # Python dependencies for development
 ├── 📦 REQUIREMENTS.txt             # Python dependencies for production
-├── 🧊 shell.nix                    # Nix shell environment definition
+├── 🧊 flake.nix                    # Nix development shell, package and checks
+├── 🧊 nix/                         # The modules and scripts flake.nix imports
 └── 🖥️ vscode.sh*                   # VSCode helper script for Nix shell
 ```
 
@@ -128,7 +129,7 @@ TODO: Refactor the models and remove unused app (ex: djstripe)
 
 ## 🧊 Using the Nix Shell
 
-Please refer to the [Nix section](./CONTRIBUTING.md#️-nix) in [CONTRIBUTING.md](./CONTRIBUTING.md).
+Run `nix run .#dev` to start the database, webpack and the site without Docker. The [Nix section](./CONTRIBUTING.md#️-nix) in [CONTRIBUTING.md](./CONTRIBUTING.md) walks you through it.
 
 ![-----------------------------------------------------](./img/green-gradient.png)
 
