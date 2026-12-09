@@ -205,7 +205,7 @@ Go to your website, login with Github and you'll be redirected to the Github aut
 **Q**: I get ``ImportError: Could not import settings core.settings.dev_docker``
 when starting the server.
 
-**A:** ``django_project/core/settings/secret.py is either corrupt or you don't
+**A:** ``django_project/core/settings/settings_local.py`` is either corrupt or you don't
 have permissions to read it as the user you are running ``runserver`` as. A
 common cause of this is if you are running the server in both production
 mode and developer mode on the same host. Simply remove the file or change
