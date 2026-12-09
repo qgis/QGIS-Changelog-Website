@@ -7,10 +7,10 @@ RUN  export DEBIAN_FRONTEND=noninteractive
 ENV  DEBIAN_FRONTEND noninteractive
 RUN  dpkg-divert --local --rename --add /sbin/initctl
 
-# Pandoc needed to generate rst dumps, uic compressor needed for django-pipeline
+# Pandoc needed to generate rst dumps
 RUN apt-get update -y && \
     apt-get -y install python3-gdal python3-geoip sudo curl rpl wget && \
-    apt-get -y --force-yes install yui-compressor gettext && \
+    apt-get -y --force-yes install gettext && \
     apt-get -y --purge autoremove make libc-dev musl-dev g++ && \
     apt-get autoremove -y && \
     rm -rf /var/lib/apt/lists/* /root/.npm /root/.cache && \
