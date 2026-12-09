@@ -1,0 +1,35 @@
+# Every secret the site uses goes in settings_local.py, in this directory.
+#
+# We create settings_local.py with a random SECRET_KEY the first time the site
+# starts. Copy the lines you need from here into it, rather than copying this
+# file over it. It is git-ignored, and the settings apply it last, so anything
+# in it wins over the environment. A deployment can point DJANGO_LOCAL_SETTINGS
+# at its own copy instead.
+#
+# Keep this template in step with the settings, and never commit a real value.
+
+# Every server people can reach needs its own key.
+# Generate one with: openssl rand -base64 48
+SECRET_KEY = 'change-me-before-deploying'
+
+# A GitHub token, used to import changelog entries from pull requests.
+GIT_TOKEN = ''
+
+# Host for sending e-mail.
+EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+EMAIL_HOST = 'smtp.resend.com'
+EMAIL_PORT = 587
+EMAIL_USE_TLS = True
+EMAIL_HOST_USER = 'resend'
+EMAIL_HOST_PASSWORD = ''
+EMAIL_SUBJECT_PREFIX = '[QGIS Changelog] '
+DEFAULT_FROM_EMAIL = 'no-reply-changelog@qgis.org'
+
+# Stripe
+STRIPE_LIVE_SECRET_KEY = 'sk_live_key'
+STRIPE_TEST_SECRET_KEY = 'sk_test_key'
+DJSTRIPE_WEBHOOK_SECRET = 'whsec_'
+
+# Error reports. SENTRY_KEY is the DSN for the older Raven client.
+SENTRY_DSN = ''
+SENTRY_KEY = ''

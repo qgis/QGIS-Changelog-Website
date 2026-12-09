@@ -4,7 +4,7 @@ core.settings.base
 """
 # Django settings for projecta project.
 import os
-from .utils import absolute_path
+from .utils import absolute_path, apply_local_settings_override
 
 ADMINS = (
     ('Tim Sutton', 'tim@kartoza.com'),
@@ -34,7 +34,7 @@ USE_TZ = True
 
 # Absolute filesystem path to the directory that will hold user-uploaded files.
 # Example: "/var/www/example.com/media/"
-MEDIA_ROOT = '/home/web/media'
+MEDIA_ROOT = os.environ.get('MEDIA_ROOT', '/home/web/media')
 
 # URL that handles the media served from MEDIA_ROOT. Make sure to use a
 # trailing slash.
@@ -47,7 +47,7 @@ MEDIA_URL = '/media/'
 # Don't put anything in this directory yourself; store your static files
 # in apps' "static/" subdirectories and in STATICFILES_DIRS.
 # Example: "/var/www/example.com/static/"
-STATIC_ROOT = '/home/web/static'
+STATIC_ROOT = os.environ.get('STATIC_ROOT', '/home/web/static')
 
 # URL prefix for static files.
 # Example: "http://example.com/static/", "http://static.example.com/"
@@ -73,10 +73,6 @@ STATICFILES_FINDERS = (
     'pipeline.finders.PipelineFinder',
     # 'django.contrib.staticfiles.finders.DefaultStorageFinder',
 )
-
-# import SECRET_KEY into current namespace
-# noinspection PyUnresolvedReferences
-from .secret import SECRET_KEY  # noqa
 
 TEMPLATES = [
     {
@@ -148,6 +144,10 @@ INSTALLED_APPS = [
     'webpack_loader',
 ]
 
+# GeoDjango loads libgdal and libgeos with ctypes, which cannot search the Nix store.
+GDAL_LIBRARY_PATH = os.environ.get("GDAL_LIBRARY_PATH")
+GEOS_LIBRARY_PATH = os.environ.get("GEOS_LIBRARY_PATH")
+
 # A sample logging configuration. The only tangible logging
 # performed by this configuration is to send an email to
 # the site admins on every HTTP 500 error when DEBUG=False.
@@ -189,6 +189,11 @@ LOGGING = {
 # Sentry
 SENTRY_DSN = os.environ.get("SENTRY_DSN", "")
 SENTRY_RATE = os.environ.get("SENTRY_RATE", 1.0)
+
+# Secrets come from settings_local.py. Apply it before Sentry starts.
+GIT_TOKEN = ""
+SENTRY_KEY = ""
+apply_local_settings_override(globals())
 
 if SENTRY_DSN and SENTRY_DSN != "":
     import sentry_sdk

@@ -35,10 +35,6 @@ TEMPLATES[0]['OPTIONS']['context_processors'].append(
     'preferences.context_processors.preferences_cp'
 )
 
-# Set disqus and shortname
-# noinspection PyUnresolvedReferences
-from .secret import DISQUS_WEBSITE_SHORTNAME  # noqa
-
 MIGRATION_MODULES = {'accounts': 'core.migration'}
 
 GRAPPELLI_ADMIN_TITLE = 'Site administration panel'

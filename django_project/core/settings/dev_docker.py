@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """Settings for when running under docker in development mode."""
 from .dev import *  # noqa
+from .utils import apply_local_settings_override
 
 ALLOWED_HOSTS = ['*',
                  u'0.0.0.0']
@@ -27,3 +28,5 @@ DATABASES = {
         }
     }
 }
+
+apply_local_settings_override(globals())

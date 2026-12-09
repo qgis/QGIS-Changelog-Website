@@ -102,6 +102,36 @@ Open your browser and visit [http://localhost:62202](http://localhost:62202). Th
 
 ![-----------------------------------------------------](./img/green-gradient.png)
 
+### Where each setting comes from
+
+This section is for anyone who deploys the site. It lists the environment variables the settings read. If you leave them unset, the Docker stack keeps working exactly as it does today.
+
+The database, host and `DEBUG` variables apply to `core.settings.prod_docker`, which is the module the production stack loads. The others apply to every settings module.
+
+| Variable | Default | What it does |
+|---|---|---|
+| `DEBUG` | `False` | Accepts `true`, `1` or `yes` in any case. Keep it off on any public server. |
+| `DOMAIN_NAME` | unset | Public hostnames, comma separated. It fills `ALLOWED_HOSTS` and `CSRF_TRUSTED_ORIGINS`, and `VALID_DOMAIN` when that list is empty. Unset, the site answers any host and trusts `https://*.qgis.org`. |
+| `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `DB_HOST`, `DB_PORT` | `qgis_changelog`, `qgis_changelog`, empty, `/var/run/postgresql`, `5432` | The database connection. The `DATABASE_*` names in `deployment/.env` still work. |
+| `MEDIA_ROOT` | `/home/web/media` | Where uploads are kept. |
+| `STATIC_ROOT` | `/home/web/static` | Where `collectstatic` writes. |
+| `GDAL_LIBRARY_PATH`, `GEOS_LIBRARY_PATH` | unset | Explicit library paths. Leave them unset unless Django cannot find the libraries. |
+| `DJANGO_LOCAL_SETTINGS` | `settings_local.py` | The file that holds every secret. A bare name sits next to the settings modules. An absolute path points at a file your deployment provides. |
+
+Every secret the site uses goes in `settings_local.py`. That covers `SECRET_KEY`, the email password, the Stripe keys, the GitHub token and the Sentry DSN. `django_project/core/settings/settings_local.py.templ` lists each one, so copy the lines you need from it. The file is git-ignored, and its name must end in `.py`.
+
+If the file does not exist when the site starts, we create it with a random `SECRET_KEY`. Its folder must be writable on that first start.
+
+The settings apply the file last under `core.settings.prod_docker` and `core.settings.dev_docker`, so its values win over the environment. To make a key for a new deployment, run:
+
+```sh
+openssl rand -base64 48
+```
+
+The site no longer reads `secret.py`. If you still have one from an older checkout, copy its `SECRET_KEY` and `GIT_TOKEN` into `settings_local.py`.
+
+![-----------------------------------------------------](./img/green-gradient.png)
+
 ### More Information
 
 For detailed instructions, please refer to the [README-dev](./README-dev.md) and [README-docker](./README-docker.md) files. These documents provide comprehensive information about both development and production environments, similar to the original [Projecta](https://github.com/kartoza/projecta.git) application.
